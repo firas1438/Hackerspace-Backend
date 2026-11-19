@@ -32,7 +32,7 @@ public class SecurityConfig {
 				.cors(cors -> cors.configurationSource(corsConfigurationSource()))
 				.csrf(csrf -> csrf.disable())
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers("/health").permitAll()
+						.requestMatchers("/health", "/health/db").permitAll()
 						.requestMatchers("/auth/**").permitAll()
 						.requestMatchers(HttpMethod.GET, "/events/mine").authenticated()
 						.requestMatchers(HttpMethod.GET, "/events", "/events/filters", "/events/{id}").permitAll()
